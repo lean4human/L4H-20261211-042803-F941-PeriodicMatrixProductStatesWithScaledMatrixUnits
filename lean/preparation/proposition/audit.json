@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one is included. For each letter the criterion reduces to the vanishing of its coefficient, and a two-dimensional witness can realize the other coefficient.",
+      "clause": "complete-characterization",
+      "conclusion": "The biconditional requires both necessity of the tests for representability and sufficiency to construct a representation. The witnesses are scoped to their respective sides.",
+      "definitions": "The representation side quantifies over one site-independent matrix pair. The other side uses the three coefficient tests for its chosen letter.",
+      "dependencies": "Problem One and its next paragraph on page fifteen identify the class and request a direct description without searching for a matrix.",
+      "hypotheses": "Cyclic invariance is a common hypothesis on the coefficient function. The representation side also requires a nonzero scale and distinct matrix indices.",
+      "nonvacuity": "The zero coefficient function admits a representation, while the all-ones coefficient function fails the zero-gap test for either letter, so the proposed class is genuinely restrictive.",
+      "quantifiers": "Every positive length and every cyclically invariant complex coefficient function is covered. Each side existentially chooses one common candidate letter.",
+      "scope_and_credit": "Klimov, Sengupta and Biamonte posed the problem. The support and integer-relation criterion is a candidate answer, and establishing both directions would answer their full question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the rotation is the identity. Positivity excludes the empty chain, and optional normalization permits the zero function.",
+      "clause": "cyclic-coefficient-domain",
+      "conclusion": "The same rotation-invariant coefficient function is used in both sides of the characterization, with arbitrary complex amplitudes.",
+      "definitions": "Finite indices encode positions and the two letters. Advancing each position by one modulo the length is the cyclic rotation.",
+      "dependencies": "Section Two on page three gives the computational basis and the coefficient equation for translation invariance. It explicitly allows non-normalized states.",
+      "hypotheses": "Invariance under the generating one-step rotation is assumed for every word. Iteration gives invariance under each cyclic rotation.",
+      "nonvacuity": "Constant coefficient functions satisfy the rotation assumption, and functions supported on whole rotation orbits can also satisfy it.",
+      "quantifiers": "The target quantifies over all positive natural lengths and all functions from binary words of that length to complex scalars.",
+      "scope_and_credit": "The coefficient model and the rotation hypothesis follow the source authors and apply to the whole binary tensor space at every positive length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension zero there are no indices and at dimension one there are no distinct indices. The witness therefore has positive dimension and in fact dimension at least two.",
+      "clause": "scaled-off-diagonal-unit",
+      "conclusion": "One of the matrices, selected by either letter, is exactly the specified nonzero multiple of an off-diagonal matrix unit.",
+      "definitions": "The entrywise conditional puts the scale at the chosen row and column and puts zero at each other matrix entry.",
+      "dependencies": "Theorem Two on page nine gives the nonzero scalar and off-diagonal indices. Remark Two on page ten explicitly permits swapping the letters.",
+      "hypotheses": "The two matrix indices must be distinct and the complex scale must be nonzero. Both matrices share the same dimension.",
+      "nonvacuity": "Already in dimension two there are distinct indices and a matrix with a single allowed nonzero entry, so the matrix restriction itself is satisfiable.",
+      "quantifiers": "For each proposed representation the dimension, matrix pair, restricted letter, two row and column indices, and one complex scale are existential.",
+      "scope_and_credit": "The matrix restriction belongs to the original authors. The target leaves bond dimension unrestricted apart from the existence of the distinct indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a constant word the product is a matrix power. With one site the trace is of the single matrix selected by that site.",
+      "clause": "ordered-periodic-trace",
+      "conclusion": "The trace of the ordered product equals the prescribed coefficient, which is the equality in Definition Two with its sides reversed in the prose.",
+      "definitions": "The list formed from the word in index order chooses the corresponding matrix at each position. Its ordered matrix product is then traced.",
+      "dependencies": "Definition Two and Equation Five on page four supply the trace relation. Equation Seventeen on page ten confirms the power of the scale in the cyclic gap product.",
+      "hypotheses": "Each factor is a square complex matrix of the same dimension and the matrix for a letter is independent of its position.",
+      "nonvacuity": "The equations constrain every coefficient for the same matrix pair. A zero matrix for the unrestricted letter and a nonzero off-diagonal unit give a concrete all-zero example.",
+      "quantifiers": "One shared matrix pair witnesses the equality for every finite binary word at the specified length, including both constant words.",
+      "scope_and_credit": "The target uses the defining trace equation. For a general scale, the printed placement of the scale in Equation Fifteen differs from the direct trace identity in Equation Seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word missing the letter has no gaps. One occurrence contributes one gap around the entire cycle and this gives a zero gap at length one.",
+      "clause": "cyclic-gaps-and-support",
+      "conclusion": "The card of the filter counts precisely the successive cyclic occurrences at the given gap length. The support predicate records whether any supported word realizes that length.",
+      "definitions": "The filter requires the chosen letter at the starting and ending positions and excludes that letter at every strictly intermediate position. Support contains the words with the letter and a nonzero coefficient.",
+      "dependencies": "Theorem Two uses intervening letters between successive marked letters in its cyclic trace product. The formal target makes the gap convention and support explicit.",
+      "hypotheses": "Modulo the positive word length makes the search cyclic. The support test for a length also requires a strictly positive count of that length in a support word.",
+      "nonvacuity": "A supported word contributes all of its observed gap lengths to the support predicate, and a word without the designated letter contributes none.",
+      "quantifiers": "For the candidate letter, gap counting is defined for each binary word and each length from zero through one less than the word length.",
+      "scope_and_credit": "The paper supplies the cyclic gap trace structure. The support predicate on the coefficient function belongs to the candidate characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one site the lone selected letter has a zero gap upon returning to itself, and its off-diagonal matrix has zero trace. The other single-letter word has no such gap.",
+      "clause": "zero-gap-vanishing",
+      "conclusion": "Every word with a zero gap must have coefficient zero, including a gap across the boundary.",
+      "definitions": "A positive count at gap length zero means that two successive selected positions have no intervening letter, with the positions read cyclically.",
+      "dependencies": "Theorem Two, condition one, states cyclic adjacent-letter vanishing. Its underlying trace relation also handles the one-site diagonal trace.",
+      "hypotheses": "The implication assumes a positive count at zero. On the representation side, distinct indices imply that the selected matrix squares to zero.",
+      "nonvacuity": "A word consisting entirely of the selected letter always triggers the test for positive length, so nonzero coefficient on that word excludes that letter.",
+      "quantifiers": "For the same candidate letter the implication is required for every word, whether or not its coefficient is already known to vanish.",
+      "scope_and_credit": "This first coefficient test comes from the source authors. Its explicit cyclic singleton convention supplies the one-site case of the same representation condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If support is empty, each word that triggers the test has a cyclic gap and any of its gap lengths qualifies. A word with no selected letter is outside this test.",
+      "clause": "zero-coefficient-support",
+      "conclusion": "The witness is a length counted at least once in the tested word for which the support predicate fails.",
+      "definitions": "A length occurs in support exactly when some word containing the letter has a nonzero coefficient and a positive count at that length.",
+      "dependencies": "Equation Seventeen supplies the gap-factor product underlying this restriction. The converse has to use the support constraint to handle vanishing factors.",
+      "hypotheses": "The tested word contains the selected letter, has zero count at gap zero, and has coefficient zero. The first test handles zero gaps separately.",
+      "nonvacuity": "If every length of the zero-coefficient word occurs in support, the test fails. This represents the fact that a product of nonzero complex factors cannot vanish.",
+      "quantifiers": "Every zero-coefficient word with the candidate letter and only positive gaps must have at least one gap length absent from all supported words.",
+      "scope_and_credit": "The zero-coefficient support condition is part of the candidate answer. The cited article provides the product identity used to motivate it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Outside support the exponents are zero and the corresponding product factors are one, including at a zero coefficient. Empty support gives only unit products.",
+      "clause": "integer-relations",
+      "conclusion": "Equality of all natural count totals implies equality of the corresponding complex coefficient products, with the same weights used as exponents.",
+      "definitions": "The guard identifies functions on the supported words by zero extension to all words. Each column is the vector of counts for one support word.",
+      "dependencies": "The displayed implication is equivalent to triviality of the coefficient character on the integer kernel by splitting any relation into its positive and negative parts. A basis therefore suffices.",
+      "hypotheses": "Only words in support may carry positive weight. Every coefficient in support is nonzero, so negative exponents can be interpreted when expressing integer kernel relations.",
+      "nonvacuity": "Equal gap-count vectors for two supported words force equal coefficients by taking weights concentrated on those words. Higher integer relations enforce additional equalities.",
+      "quantifiers": "The target quantifies over all pairs of nonnegative integer weight functions and requires equality of the weighted totals for every possible gap length.",
+      "scope_and_credit": "The kernel test is part of the candidate statement. The article gives the gap-product identity and discusses the invariance under reordering gaps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one this is an ordinary trace and can have any complex value. For larger positive lengths complex roots allow a scalar diagonal contribution to the power trace.",
+      "clause": "unrestricted-other-letter",
+      "conclusion": "The coefficient side imposes no condition on this word. The representation side still requires the trace of the unrestricted matrix power to attain its coefficient.",
+      "definitions": "That constant word has no occurrence of the selected letter, hence every gap count for it is zero and it is outside the support on the criterion side.",
+      "dependencies": "Equation Fifteen includes the pure-other trace equation, and Theorem Three provides the canonical matrix construction context for independently prescribing that trace.",
+      "hypotheses": "The positivity guard forces both weight functions to vanish on that word. The rotation hypothesis permits any coefficient on a constant word.",
+      "nonvacuity": "This permits data with every word containing the restricted letter assigned zero while the single unrestricted constant word is assigned any complex amplitude.",
+      "quantifiers": "For each choice of restricted letter there is one constant word made from the other letter. Its coefficient is quantified with all the other complex amplitudes.",
+      "scope_and_credit": "The source authors supply the pure-word trace relation. Its unrestricted value on the coefficient side is an obligation of the proposed sufficiency direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee192afd3bf3ae8ad510c8c62d645c33b0ccddf67e987733c58045c5655b42fa",
+  "repository": "lean4human/L4H-20261211-042803-F941-PeriodicMatrixProductStatesWithScaledMatrixUnits",
+  "reviewer_operation": "site-review-HTlE3H8CSH-5Z0oJgwT6aqyVqHY1m5UdTmBg8jqGdQc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The August 2023 paper, Section Three on page fifteen, asks for an explicit characterization of the full restricted class, and its following paragraph asks to remove the remaining search over a matrix. The frozen source retains that question and presents the three coefficient tests as one candidate answer. The review anchors the full coefficient domain, cyclic invariance, restricted matrix witnesses, all ordered traces, cyclic gap counts and their support, zero-gap and unsupported-gap vanishing tests, integer relations, and the pure-other-letter boundary. A proof of the exact biconditional would supply the requested characterization. The original attribution attaches to the problem, the gap trace identity and the canonical construction. The new coefficient-only criterion remains the proposition under review.",
+  "source_digest": "0811aedff65fe5e7e3f1c4094887e502bbb6a5c6b302ece64c4cbe5c7bc26a41",
+  "target_id": "proposition"
+}

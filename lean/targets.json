@@ -24,6 +24,30 @@
           "value": "直接的系数判据可由态的振幅判断其是否具有这一类周期边界矩阵乘积表示。"
         }
       },
+      "review": {
+        "boundary_cases": "One occurrence returns to itself. A zero gap includes the wraparound adjacency and the one-site case. Empty support contributes unit products, and the pure-other-letter coefficient is free on the criterion side.",
+        "correspondence": {
+          "conclusion": "The Lean target asserts that the restricted representation exists exactly when some chosen letter satisfies the three explicit coefficient conditions for every applicable word and relation.",
+          "correspondence": "The Lean gap filter counts successive cyclic occurrences, including the return to a singleton. Its support guard extends the weight functions by zero and its two finite equalities implement the count sums and coefficient products.",
+          "definitions": "Section Two gives complex computational-basis coefficients, cyclic invariance and ordered product traces. Section Three gives the restriction on one of the two matrices and the cyclic gap product.",
+          "hypotheses": "Each chain has positive length and binary sites. Its coefficients are arbitrary complex numbers subject to cyclic invariance. The matrix witnesses have a common dimension and use a nonzero scale at distinct row and column indices.",
+          "reviewer": "site-review-HTlE3H8CSH-5Z0oJgwT6aqyVqHY1m5UdTmBg8jqGdQc",
+          "scope": "This is a concrete candidate answer to the full Problem One. A proof would give the requested characterization for all positive lengths and states. A counterexample to the candidate would refute this biconditional and would leave the broader search for a different explicit description open.",
+          "source_statement": "Problem One on page fifteen of the August 2023 arXiv revision asks for an explicit description of all translation-invariant states admitting a periodic representation with one nonzero scaled off-diagonal matrix unit. The next paragraph asks for a description that removes the other-matrix search."
+        },
+        "dependencies": "The single Lean target imports Mathlib for finite words, cyclic arithmetic, complex numbers, finite products and square matrix traces. The mathematical alignment uses Definition Two, Theorem Two, Remark Two, and Theorem Three from the cited version.",
+        "domains": "Word positions and gap lengths use finite indices with size equal to the chain length. There are two letters, complex coefficients and matrix entries, natural weights, and an existential dimension with distinct matrix indices.",
+        "evidence": {
+          "audit_sha256": "9e212bfab610c829ac3a165585729aaa0397822fac3de9fdc6248b6e5a260796",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee192afd3bf3ae8ad510c8c62d645c33b0ccddf67e987733c58045c5655b42fa"
+        },
+        "nonvacuity": "The zero coefficient function satisfies cyclic invariance and the criterion and has a restricted representation. For the constant-one function the all-selected-letter word makes each choice of letter fail.",
+        "preparer": "site-publication-ea9377bc07beb60d838abbb3114b10cfc9ea8260",
+        "reviewer": "site-review-HTlE3H8CSH-5Z0oJgwT6aqyVqHY1m5UdTmBg8jqGdQc",
+        "source_sha256": "0811aedff65fe5e7e3f1c4094887e502bbb6a5c6b302ece64c4cbe5c7bc26a41",
+        "target_digest": "0c23224214c101539a34026e9ddbd747bb76d86012156e902847caadd76f83af"
+      },
       "source": {
         "authors": [
           "Petr Klimov",
@@ -36,7 +60,7 @@
         "revision": "ea9377bc07beb60d838abbb3114b10cfc9ea8260",
         "sha256": "0811aedff65fe5e7e3f1c4094887e502bbb6a5c6b302ece64c4cbe5c7bc26a41"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0c23224214c101539a34026e9ddbd747bb76d86012156e902847caadd76f83af"
     }
   }
