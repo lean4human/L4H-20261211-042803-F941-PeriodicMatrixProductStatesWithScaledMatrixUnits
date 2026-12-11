@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042803-F941-PeriodicMatrixProductStatesWithScaledMatrixUnits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, can one characterize explicitly all translation-invariant states in $(\\mathbb{C}^2)^{\\otimes n}$ that admit a translation-invariant matrix product representation with periodic boundary conditions in which one of the two matrices is a nonzero multiple of an off-diagonal matrix unit?\n\nThe following proposed characterization uses only the state coefficients and the combinatorics of binary words. For a candidate letter $b\\in\\{0,1\\}$, write $m_p(w)$ for the number of cyclic gaps of length $p$ between successive occurrences of $b$ in $w$. A gap length counts the intervening letters. A single occurrence is followed cyclically by itself, with gap length $n-1$. Put\n$$\nS_b=\\{w\\in\\{0,1\\}^n : w\\text{ contains }b,\\ c(w)\\ne 0\\}.\n$$\nIs the existence of the representation equivalent to the existence of a letter $b$ satisfying all three conditions below?\n\n1. Every word with a gap of length zero has coefficient zero.\n2. Every word containing $b$ whose gap lengths are all positive and whose coefficient is zero has at least one gap length that occurs in no word in $S_b$.\n3. For every pair of functions $u,v:S_b\\to\\mathbb{Z}_{\\ge 0}$, if\n   $$\n   \\sum_{w\\in S_b} u(w)m_p(w)=\\sum_{w\\in S_b} v(w)m_p(w)\n   \\qquad (0\\le p<n),\n   $$\n   then\n   $$\n   \\prod_{w\\in S_b}c(w)^{u(w)}=\\prod_{w\\in S_b}c(w)^{v(w)}.\n   $$\n\nThe coefficient of the word containing only the other letter is arbitrary. In the third condition the integer relations can be checked on an integer basis of the kernel of the matrix whose columns are the gap count vectors of the words in $S_b$.",
+          "title": "Which translation-invariant periodic matrix product states admit a scaled off-diagonal matrix unit?",
+          "value": "A direct coefficient criterion would determine when a periodic quantum state admits the restricted matrix product representation from its amplitudes."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，能否显式刻画 $(\\mathbb{C}^2)^{\\otimes n}$ 中所有具有下述表示的平移不变态？该表示是周期边界条件下的平移不变矩阵乘积表示，其中两个矩阵之一是某个非对角矩阵单位的非零倍数。\n\n下面的候选判据只使用态系数和二进制字的组合数据。对候选字母 $b\\in\\{0,1\\}$，记 $m_p(w)$ 为字 $w$ 中相邻两次出现 $b$ 之间长度为 $p$ 的循环间隔数。间隔长度是两次出现之间的字母数。若 $b$ 只出现一次，循环中的下一次出现就是它自身，间隔长度为 $n-1$。令\n$$\nS_b=\\{w\\in\\{0,1\\}^n : w\\text{ 含有 }b,\\ c(w)\\ne 0\\}.\n$$\n存在所求表示是否等价于存在一个字母 $b$ 满足以下三个条件？\n\n1. 任何含有长度为零的间隔的字，系数均为零。\n2. 每个含有 $b$、所有间隔长度均为正且系数为零的字，至少有一个间隔长度未在 $S_b$ 的任何字中出现。\n3. 对任意两个函数 $u,v:S_b\\to\\mathbb{Z}_{\\ge 0}$，若\n   $$\n   \\sum_{w\\in S_b} u(w)m_p(w)=\\sum_{w\\in S_b} v(w)m_p(w)\n   \\qquad (0\\le p<n),\n   $$\n   则\n   $$\n   \\prod_{w\\in S_b}c(w)^{u(w)}=\\prod_{w\\in S_b}c(w)^{v(w)}.\n   $$\n\n完全由另一字母构成的字的系数任意。第三项的整数关系可以只在整数核的一组基上检查。这里的矩阵以 $S_b$ 中各字的间隔计数向量为列。",
+          "title": "哪些周期边界下的平移不变态具有使用非对角矩阵单位的矩阵乘积表示？",
+          "value": "直接的系数判据可由态的振幅判断其是否具有这一类周期边界矩阵乘积表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Klimov",
+          "Richik Sengupta",
+          "Jacob Biamonte"
+        ],
+        "locator": "Section Three, page fifteen, Problem One and the paragraph immediately following it.",
+        "path": "README.md",
+        "prior_credit": "Klimov, Sengupta and Biamonte pose the question and prove the gap product identity and the canonical matrix construction in the same section. The proposed criterion uses support and integer relations to eliminate the gap parameters.",
+        "revision": "ea9377bc07beb60d838abbb3114b10cfc9ea8260",
+        "sha256": "0811aedff65fe5e7e3f1c4094887e502bbb6a5c6b302ece64c4cbe5c7bc26a41"
+      },
+      "state": "preparing",
+      "target_digest": "0c23224214c101539a34026e9ddbd747bb76d86012156e902847caadd76f83af"
+    }
+  }
 }
