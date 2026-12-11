@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, can one characterize explicitly all translation-invariant states in $(\\mathbb{C}^2)^{\\otimes n}$ that admit a translation-invariant matrix product representation with periodic boundary conditions in which one of the two matrices is a nonzero multiple of an off-diagonal matrix unit?\n\nThe following proposed characterization uses only the state coefficients and the combinatorics of binary words. For a candidate letter $b\\in\\{0,1\\}$, write $m_p(w)$ for the number of cyclic gaps of length $p$ between successive occurrences of $b$ in $w$. A gap length counts the intervening letters. A single occurrence is followed cyclically by itself, with gap length $n-1$. Put\n$$\nS_b=\\{w\\in\\{0,1\\}^n : w\\text{ contains }b,\\ c(w)\\ne 0\\}.\n$$\nIs the existence of the representation equivalent to the existence of a letter $b$ satisfying all three conditions below?",
+      "id": "complete-characterization",
+      "lean_fragment": "    ((∃ (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ)\n          (b : Fin 2) (i j : Fin d) (scale : ℂ),\n        i ≠ j ∧ scale ≠ 0 ∧\n        (∀ r s, A b r s = if r = i ∧ s = j then scale else 0) ∧\n        (∀ w, Matrix.trace (List.ofFn fun k => A (w k)).prod = c w)) ↔\n      (∃ b : Fin 2,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The computational basis coefficient function $c:\\{0,1\\}^n\\to\\mathbb{C}$ is invariant under cyclic rotation. Normalization is optional.",
+      "id": "cyclic-coefficient-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (hn : 0 < n) (c : (Fin n → Fin 2) → ℂ),\n    let advance : Fin n → ℕ → Fin n :=\n      fun i steps => ⟨(i.val + steps) % n, Nat.mod_lt _ hn⟩\n    (∀ w, c (fun i => w (advance i 1)) = c w) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix unit condition is $A_b=\\lambda E_{ij}$ for some $b\\in\\{0,1\\}$, distinct $i,j\\in\\{1,\\ldots,d\\}$ and $\\lambda\\in\\mathbb{C}\\setminus\\{0\\}$. Here $E_{ij}$ has a single entry equal to one at row $i$ and column $j$.",
+      "id": "scaled-off-diagonal-unit",
+      "lean_fragment": "    ((∃ (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ)\n          (b : Fin 2) (i j : Fin d) (scale : ℂ),\n        i ≠ j ∧ scale ≠ 0 ∧\n        (∀ r s, A b r s = if r = i ∧ s = j then scale else 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The computational basis coefficient function $c:\\{0,1\\}^n\\to\\mathbb{C}$ is invariant under cyclic rotation. Normalization is optional. A representation uses a positive integer bond dimension $d$ and the same two complex $d\\times d$ matrices $A_0,A_1$ at every site. For every binary word $w=(w_1,\\ldots,w_n)$ the matrices satisfy\n$$\nc(w)=\\operatorname{Tr}(A_{w_1}\\cdots A_{w_n}).\n$$",
+      "id": "ordered-periodic-trace",
+      "lean_fragment": "    ((∃ (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ)\n          (b : Fin 2) (i j : Fin d) (scale : ℂ),\n        i ≠ j ∧ scale ≠ 0 ∧\n        (∀ r s, A b r s = if r = i ∧ s = j then scale else 0) ∧\n        (∀ w, Matrix.trace (List.ofFn fun k => A (w k)).prod = c w)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The following proposed characterization uses only the state coefficients and the combinatorics of binary words. For a candidate letter $b\\in\\{0,1\\}$, write $m_p(w)$ for the number of cyclic gaps of length $p$ between successive occurrences of $b$ in $w$. A gap length counts the intervening letters. A single occurrence is followed cyclically by itself, with gap length $n-1$. Put\n$$\nS_b=\\{w\\in\\{0,1\\}^n : w\\text{ contains }b,\\ c(w)\\ne 0\\}.\n$$",
+      "id": "cyclic-gaps-and-support",
+      "lean_fragment": "        let gapCount : (Fin n → Fin 2) → Fin n → ℕ := fun w p => by\n          classical\n          exact (Finset.univ.filter fun i : Fin n =>\n            w i = b ∧ w (advance i (p.val + 1)) = b ∧\n              ∀ t : Fin n, t.val < p.val → w (advance i (t.val + 1)) ≠ b).card\n        let containsLetter : (Fin n → Fin 2) → Prop := fun w => ∃ i, w i = b\n        let occursInSupport : Fin n → Prop := fun p =>\n          ∃ w, containsLetter w ∧ c w ≠ 0 ∧ 0 < gapCount w p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Every word with a gap of length zero has coefficient zero.",
+      "id": "zero-gap-vanishing",
+      "lean_fragment": "        (∀ w, 0 < gapCount w ⟨0, hn⟩ → c w = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. Every word containing $b$ whose gap lengths are all positive and whose coefficient is zero has at least one gap length that occurs in no word in $S_b$.",
+      "id": "zero-coefficient-support",
+      "lean_fragment": "        let containsLetter : (Fin n → Fin 2) → Prop := fun w => ∃ i, w i = b\n        let occursInSupport : Fin n → Prop := fun p =>\n          ∃ w, containsLetter w ∧ c w ≠ 0 ∧ 0 < gapCount w p\n        (∀ w, 0 < gapCount w ⟨0, hn⟩ → c w = 0) ∧\n        (∀ w, containsLetter w → gapCount w ⟨0, hn⟩ = 0 → c w = 0 →\n          ∃ p, 0 < gapCount w p ∧ ¬ occursInSupport p) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. For every pair of functions $u,v:S_b\\to\\mathbb{Z}_{\\ge 0}$, if\n   $$\n   \\sum_{w\\in S_b} u(w)m_p(w)=\\sum_{w\\in S_b} v(w)m_p(w)\n   \\qquad (0\\le p<n),\n   $$\n   then\n   $$\n   \\prod_{w\\in S_b}c(w)^{u(w)}=\\prod_{w\\in S_b}c(w)^{v(w)}.\n   $$",
+      "id": "integer-relations",
+      "lean_fragment": "        (∀ u v : (Fin n → Fin 2) → ℕ,\n          (∀ w, 0 < u w + v w → containsLetter w ∧ c w ≠ 0) →\n          (∀ p : Fin n, (Finset.univ.sum fun w => u w * gapCount w p) =\n            (Finset.univ.sum fun w => v w * gapCount w p)) →\n          (Finset.univ.prod fun w => c w ^ u w) =\n            (Finset.univ.prod fun w => c w ^ v w))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient of the word containing only the other letter is arbitrary.",
+      "id": "unrestricted-other-letter",
+      "lean_fragment": "        let containsLetter : (Fin n → Fin 2) → Prop := fun w => ∃ i, w i = b\n        let occursInSupport : Fin n → Prop := fun p =>\n          ∃ w, containsLetter w ∧ c w ≠ 0 ∧ 0 < gapCount w p\n        (∀ w, 0 < gapCount w ⟨0, hn⟩ → c w = 0) ∧\n        (∀ w, containsLetter w → gapCount w ⟨0, hn⟩ = 0 → c w = 0 →\n          ∃ p, 0 < gapCount w p ∧ ¬ occursInSupport p) ∧\n        (∀ u v : (Fin n → Fin 2) → ℕ,\n          (∀ w, 0 < u w + v w → containsLetter w ∧ c w ≠ 0) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ea9377bc07beb60d838abbb3114b10cfc9ea8260",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether vanishing at zero gaps, a support condition for other vanishing coefficients, and multiplicative consistency under all integer relations among cyclic gap counts together characterize representability.",
+      "credit": "Petr Klimov, Richik Sengupta and Jacob Biamonte posed Problem One and established the trace identity for cyclic gaps and a canonical matrix construction. The support and integer-relation conditions are the proposed formulation of an answer.",
+      "motivation": "The original authors ask for a description of every translation-invariant state with the restricted periodic representation that can be read directly from its amplitudes, without searching for the second matrix.",
+      "statement": "For every positive integer $n$, can one characterize explicitly all translation-invariant states in $(\\mathbb{C}^2)^{\\otimes n}$ that admit a translation-invariant matrix product representation with periodic boundary conditions in which one of the two matrices is a nonzero multiple of an off-diagonal matrix unit?\n\nThe following proposed characterization uses only the state coefficients and the combinatorics of binary words. For a candidate letter $b\\in\\{0,1\\}$, write $m_p(w)$ for the number of cyclic gaps of length $p$ between successive occurrences of $b$ in $w$. A gap length counts the intervening letters. A single occurrence is followed cyclically by itself, with gap length $n-1$. Put\n$$\nS_b=\\{w\\in\\{0,1\\}^n : w\\text{ contains }b,\\ c(w)\\ne 0\\}.\n$$\nIs the existence of the representation equivalent to the existence of a letter $b$ satisfying all three conditions below?\n\n1. Every word with a gap of length zero has coefficient zero.\n2. Every word containing $b$ whose gap lengths are all positive and whose coefficient is zero has at least one gap length that occurs in no word in $S_b$.\n3. For every pair of functions $u,v:S_b\\to\\mathbb{Z}_{\\ge 0}$, if\n   $$\n   \\sum_{w\\in S_b} u(w)m_p(w)=\\sum_{w\\in S_b} v(w)m_p(w)\n   \\qquad (0\\le p<n),\n   $$\n   then\n   $$\n   \\prod_{w\\in S_b}c(w)^{u(w)}=\\prod_{w\\in S_b}c(w)^{v(w)}.\n   $$\n\nThe coefficient of the word containing only the other letter is arbitrary. In the third condition the integer relations can be checked on an integer basis of the kernel of the matrix whose columns are the gap count vectors of the words in $S_b$.",
+      "title": "Which translation-invariant periodic matrix product states admit a scaled off-diagonal matrix unit?"
+    },
+    "zh": {
+      "contribution": "目标询问零间隔导致的系数消失、其余零系数的支持条件，以及循环间隔计数的全部整数关系所要求的系数乘积一致性，能否共同给出精确刻画。",
+      "credit": "彼得·克利莫夫、里奇克·森古普塔和雅各布·比亚蒙特提出问题一，并给出循环间隔的迹恒等式及规范矩阵构造。支持条件和整数关系判据是对原问所提出的候选答案。",
+      "motivation": "原作者希望直接用态的振幅刻画所有具有这类周期边界表示的平移不变态，从而省去对另一表示矩阵的搜索。",
+      "statement": "对每个正整数 $n$，能否显式刻画 $(\\mathbb{C}^2)^{\\otimes n}$ 中所有具有下述表示的平移不变态？该表示是周期边界条件下的平移不变矩阵乘积表示，其中两个矩阵之一是某个非对角矩阵单位的非零倍数。\n\n下面的候选判据只使用态系数和二进制字的组合数据。对候选字母 $b\\in\\{0,1\\}$，记 $m_p(w)$ 为字 $w$ 中相邻两次出现 $b$ 之间长度为 $p$ 的循环间隔数。间隔长度是两次出现之间的字母数。若 $b$ 只出现一次，循环中的下一次出现就是它自身，间隔长度为 $n-1$。令\n$$\nS_b=\\{w\\in\\{0,1\\}^n : w\\text{ 含有 }b,\\ c(w)\\ne 0\\}.\n$$\n存在所求表示是否等价于存在一个字母 $b$ 满足以下三个条件？\n\n1. 任何含有长度为零的间隔的字，系数均为零。\n2. 每个含有 $b$、所有间隔长度均为正且系数为零的字，至少有一个间隔长度未在 $S_b$ 的任何字中出现。\n3. 对任意两个函数 $u,v:S_b\\to\\mathbb{Z}_{\\ge 0}$，若\n   $$\n   \\sum_{w\\in S_b} u(w)m_p(w)=\\sum_{w\\in S_b} v(w)m_p(w)\n   \\qquad (0\\le p<n),\n   $$\n   则\n   $$\n   \\prod_{w\\in S_b}c(w)^{u(w)}=\\prod_{w\\in S_b}c(w)^{v(w)}.\n   $$\n\n完全由另一字母构成的字的系数任意。第三项的整数关系可以只在整数核的一组基上检查。这里的矩阵以 $S_b$ 中各字的间隔计数向量为列。",
+      "title": "哪些周期边界下的平移不变态具有使用非对角矩阵单位的矩阵乘积表示？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042803-F941-PeriodicMatrixProductStatesWithScaledMatrixUnits",
+  "review_scope": {
+    "boundary_cases": "One occurrence returns to itself. A zero gap includes the wraparound adjacency and the one-site case. Empty support contributes unit products, and the pure-other-letter coefficient is free on the criterion side.",
+    "correspondence": {
+      "conclusion": "The Lean target asserts that the restricted representation exists exactly when some chosen letter satisfies the three explicit coefficient conditions for every applicable word and relation.",
+      "correspondence": "The Lean gap filter counts successive cyclic occurrences, including the return to a singleton. Its support guard extends the weight functions by zero and its two finite equalities implement the count sums and coefficient products.",
+      "definitions": "Section Two gives complex computational-basis coefficients, cyclic invariance and ordered product traces. Section Three gives the restriction on one of the two matrices and the cyclic gap product.",
+      "hypotheses": "Each chain has positive length and binary sites. Its coefficients are arbitrary complex numbers subject to cyclic invariance. The matrix witnesses have a common dimension and use a nonzero scale at distinct row and column indices.",
+      "reviewer": "site-review-HTlE3H8CSH-5Z0oJgwT6aqyVqHY1m5UdTmBg8jqGdQc",
+      "scope": "This is a concrete candidate answer to the full Problem One. A proof would give the requested characterization for all positive lengths and states. A counterexample to the candidate would refute this biconditional and would leave the broader search for a different explicit description open.",
+      "source_statement": "Problem One on page fifteen of the August 2023 arXiv revision asks for an explicit description of all translation-invariant states admitting a periodic representation with one nonzero scaled off-diagonal matrix unit. The next paragraph asks for a description that removes the other-matrix search."
+    },
+    "dependencies": "The single Lean target imports Mathlib for finite words, cyclic arithmetic, complex numbers, finite products and square matrix traces. The mathematical alignment uses Definition Two, Theorem Two, Remark Two, and Theorem Three from the cited version.",
+    "domains": "Word positions and gap lengths use finite indices with size equal to the chain length. There are two letters, complex coefficients and matrix entries, natural weights, and an existential dimension with distinct matrix indices.",
+    "nonvacuity": "The zero coefficient function satisfies cyclic invariance and the criterion and has a restricted representation. For the constant-one function the all-selected-letter word makes each choice of letter fail.",
+    "preparer": "site-publication-ea9377bc07beb60d838abbb3114b10cfc9ea8260",
+    "reviewer": "site-review-HTlE3H8CSH-5Z0oJgwT6aqyVqHY1m5UdTmBg8jqGdQc",
+    "source_sha256": "0811aedff65fe5e7e3f1c4094887e502bbb6a5c6b302ece64c4cbe5c7bc26a41",
+    "target_digest": "0c23224214c101539a34026e9ddbd747bb76d86012156e902847caadd76f83af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Klimov",
+      "Richik Sengupta",
+      "Jacob Biamonte"
+    ],
+    "locator": "Section Three, page fifteen, Problem One and the paragraph immediately following it.",
+    "path": "README.md",
+    "prior_credit": "Klimov, Sengupta and Biamonte pose the question and prove the gap product identity and the canonical matrix construction in the same section. The proposed criterion uses support and integer relations to eliminate the gap parameters.",
+    "revision": "ea9377bc07beb60d838abbb3114b10cfc9ea8260",
+    "sha256": "0811aedff65fe5e7e3f1c4094887e502bbb6a5c6b302ece64c4cbe5c7bc26a41"
+  },
+  "source_digest": "0811aedff65fe5e7e3f1c4094887e502bbb6a5c6b302ece64c4cbe5c7bc26a41",
+  "sources": {
+    "README.md": {
+      "sha256": "0811aedff65fe5e7e3f1c4094887e502bbb6a5c6b302ece64c4cbe5c7bc26a41"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 0 < n) (c : (Fin n → Fin 2) → ℂ),\n    let advance : Fin n → ℕ → Fin n :=\n      fun i steps => ⟨(i.val + steps) % n, Nat.mod_lt _ hn⟩\n    (∀ w, c (fun i => w (advance i 1)) = c w) →\n    ((∃ (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ)\n          (b : Fin 2) (i j : Fin d) (scale : ℂ),\n        i ≠ j ∧ scale ≠ 0 ∧\n        (∀ r s, A b r s = if r = i ∧ s = j then scale else 0) ∧\n        (∀ w, Matrix.trace (List.ofFn fun k => A (w k)).prod = c w)) ↔\n      (∃ b : Fin 2,\n        let gapCount : (Fin n → Fin 2) → Fin n → ℕ := fun w p => by\n          classical\n          exact (Finset.univ.filter fun i : Fin n =>\n            w i = b ∧ w (advance i (p.val + 1)) = b ∧\n              ∀ t : Fin n, t.val < p.val → w (advance i (t.val + 1)) ≠ b).card\n        let containsLetter : (Fin n → Fin 2) → Prop := fun w => ∃ i, w i = b\n        let occursInSupport : Fin n → Prop := fun p =>\n          ∃ w, containsLetter w ∧ c w ≠ 0 ∧ 0 < gapCount w p\n        (∀ w, 0 < gapCount w ⟨0, hn⟩ → c w = 0) ∧\n        (∀ w, containsLetter w → gapCount w ⟨0, hn⟩ = 0 → c w = 0 →\n          ∃ p, 0 < gapCount w p ∧ ¬ occursInSupport p) ∧\n        (∀ u v : (Fin n → Fin 2) → ℕ,\n          (∀ w, 0 < u w + v w → containsLetter w ∧ c w ≠ 0) →\n          (∀ p : Fin n, (Finset.univ.sum fun w => u w * gapCount w p) =\n            (Finset.univ.sum fun w => v w * gapCount w p)) →\n          (Finset.univ.prod fun w => c w ^ u w) =\n            (Finset.univ.prod fun w => c w ^ v w))))\n",
+    "state": "preparing",
+    "target_digest": "0c23224214c101539a34026e9ddbd747bb76d86012156e902847caadd76f83af"
+  },
+  "target_id": "proposition"
+}
